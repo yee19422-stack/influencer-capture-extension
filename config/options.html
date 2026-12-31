@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>红人数据抓取设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Influencer TSV Capture 2.7.0</p>
+      <h1>插件设置</h1>
+      <div id="status" role="status" aria-live="polite">正在读取设置…</div>
+    </header>
+
+    <section>
+      <h2>界面</h2>
+      <label class="setting-row" for="theme">
+        <span>
+          <strong>主题</strong>
+          <small>选择面板的显示模式</small>
+        </span>
+        <select id="theme">
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+          <option value="custom">自定义主题</option>
+        </select>
+      </label>
+      <div id="custom-theme-settings" hidden>
+        <div class="theme-grid" id="custom-theme-grid">
+          <label><span>主色</span><span class="color-control"><input type="color" data-theme-color="primary"><input type="text" data-theme-hex="primary"></span></label>
+          <label><span>强调色</span><span class="color-control"><input type="color" data-theme-color="accent"><input type="text" data-theme-hex="accent"></span></label>
+          <label><span>背景色</span><span class="color-control"><input type="color" data-theme-color="background"><input type="text" data-theme-hex="background"></span></label>
+          <label><span>卡片背景色</span><span class="color-control"><input type="color" data-theme-color="surface"><input type="text" data-theme-hex="surface"></span></label>
+          <label><span>边框颜色</span><span class="color-control"><input type="color" data-theme-color="border"><input type="text" data-theme-hex="border"></span></label>
+          <label><span>主要文字</span><span class="color-control"><input type="color" data-theme-color="textPrimary"><input type="text" data-theme-hex="textPrimary"></span></label>
+          <label><span>次要文字</span><span class="color-control"><input type="color" data-theme-color="textSecondary"><input type="text" data-theme-hex="textSecondary"></span></label>
+          <label><span>成功状态</span><span class="color-control"><input type="color" data-theme-color="success"><input type="text" data-theme-hex="success"></span></label>
+          <label><span>警告状态</span><span class="color-control"><input type="color" data-theme-color="warning"><input type="text" data-theme-hex="warning"></span></label>
+          <label><span>失败状态</span><span class="color-control"><input type="color" data-theme-color="error"><input type="text" data-theme-hex="error"></span></label>
+          <label><span>按钮背景</span><span class="color-control"><input type="color" data-theme-color="buttonBackground"><input type="text" data-theme-hex="buttonBackground"></span></label>
+          <label><span>按钮文字</span><span class="color-control"><input type="color" data-theme-color="buttonText"><input type="text" data-theme-hex="buttonText"></span></label>
+          <label><span>悬浮球</span><span class="color-control"><input type="color" data-theme-color="floatingBall"><input type="text" data-theme-hex="floatingBall"></span></label>
+          <label><span>表格表头</span><span class="color-control"><input type="color" data-theme-color="tableHeader"><input type="text" data-theme-hex="tableHeader"></span></label>
+          <label><span>选中行</span><span class="color-control"><input type="color" data-theme-color="selectedRow"><input type="text" data-theme-hex="selectedRow"></span></label>
+        </div>
+        <div id="theme-contrast-status" class="inline-status" role="status"></div>
+        <label class="field-label" for="theme-config">主题配置</label>
+        <textarea id="theme-config" rows="4" placeholder="在这里导入主题 JSON…"></textarea>
+        <div class="actions">
+          <button id="copy-theme" class="secondary" type="button">复制主题配置</button>
+          <button id="import-theme" class="secondary" type="button">导入主题配置</button>
+          <button id="reset-theme" class="secondary" type="button">恢复默认配色</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>悬浮球</h2>
+      <label class="setting-row" for="ball-enabled">
+        <span><strong>显示悬浮球</strong></span>
+        <input id="ball-enabled" type="checkbox">
+      </label>
+      <label class="setting-row" for="hide-fullscreen">
+        <span><strong>全屏播放时隐藏</strong></span>
+        <input id="hide-fullscreen" type="checkbox">
+      </label>
+      <label class="setting-row" for="auto-snap">
+        <span><strong>松开后自动吸附侧边</strong></span>
+        <input id="auto-snap" type="checkbox">
+      </label>
+      <label class="setting-row" for="remember-position">
+        <span><strong>记住拖动位置</strong></span>
+        <input id="remember-position" type="checkbox">
+      </label>
+      <label class="setting-row range-row" for="ball-opacity">
+        <span>
+          <strong>悬浮球透明度</strong>
+          <small id="ball-opacity-value">92%</small>
+        </span>
+        <input id="ball-opacity" type="range" min="35" max="100" step="1">
+      </label>
+    </section>
+
+    <section>
+      <h2>抓取范围</h2>
+      <label class="setting-row" for="capture-youtube-api">
+        <span><strong>YouTube API 频道数据</strong></span>
+        <input id="capture-youtube-api" type="checkbox">
+      </label>
+      <label class="setting-row" for="capture-youtube-recent">
+        <span><strong>YouTube 近期 50 条视频</strong></span>
+        <input id="capture-youtube-recent" type="checkbox">
+      </label>
+      <label class="setting-row" for="capture-youtube-comments">
+        <span>
+          <strong>YouTube 公开评论辅助分析</strong>
+          <small>最多分析3个近期视频、每个10条公开评论；失败时自动跳过</small>
+        </span>
+        <input id="capture-youtube-comments" type="checkbox">
+      </label>
+      <label class="setting-row" for="capture-local-analysis">
+        <span><strong>本地智能分析</strong></span>
+        <input id="capture-local-analysis" type="checkbox">
+      </label>
+      <label class="setting-row" for="capture-youtube-shorts">
+        <span><strong>YouTube Shorts 页面样本</strong></span>
+        <input id="capture-youtube-shorts" type="checkbox">
+      </label>
+      <label class="setting-row" for="capture-instagram-reels">
+        <span><strong>Instagram Reels 页面样本</strong></span>
+        <input id="capture-instagram-reels" type="checkbox">
+      </label>
+      <label class="setting-row" for="capture-instagram-multi-source">
+        <span>
+          <strong>Instagram 多源融合抓取</strong>
+          <small>融合当前页面公开数据；不读取 Cookie、Token 或私密内容</small>
+        </span>
+        <input id="capture-instagram-multi-source" type="checkbox">
+      </label>
+    </section>
+
+    <section>
+      <h2>YouTube Data API v3</h2>
+      <label class="field-label" for="api-key">API Key</label>
+      <div class="key-row">
+        <input id="api-key" type="password" autocomplete="off" placeholder="粘贴 API Key…">
+        <button id="toggle-key" class="secondary" type="button" title="显示或隐藏 API Key">显示</button>
+      </div>
+      <div class="actions">
+        <button id="save-api-key" type="button">保存并测试</button>
+        <button id="test-api-key" class="secondary" type="button">仅测试</button>
+        <button id="clear-api-key" class="danger" type="button">清除 Key</button>
+        <button id="clear-cache" class="secondary" type="button">清除 API 缓存</button>
+      </div>
+      <div id="api-status" class="inline-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>批量视频分析</h2>
+      <div class="setting-grid">
+        <label class="field-label" for="video-batch-size">
+          <span>批次大小</span>
+          <input id="video-batch-size" type="number" min="1" max="50" step="1">
+        </label>
+        <label class="field-label" for="video-concurrency">
+          <span>并发请求数</span>
+          <select id="video-concurrency">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+        <label class="field-label" for="video-cache-hours">
+          <span>缓存有效期</span>
+          <select id="video-cache-hours">
+            <option value="0">不缓存</option>
+            <option value="1">1 小时</option>
+            <option value="6">6 小时</option>
+            <option value="24">24 小时</option>
+          </select>
+        </label>
+        <label class="field-label" for="video-export-format">
+          <span>默认导出格式</span>
+          <select id="video-export-format">
+            <option value="tsv">TSV</option>
+            <option value="csv">CSV</option>
+          </select>
+        </label>
+        <label class="field-label" for="video-max-inputs">
+          <span>最多输入数量</span>
+          <input id="video-max-inputs" type="number" value="500" disabled>
+        </label>
+      </div>
+      <label class="setting-row" for="video-views-per-day">
+        <span>
+          <strong>计算日均播放量</strong>
+          <small>按视频发布时间计算每日平均播放表现</small>
+        </span>
+        <input id="video-views-per-day" type="checkbox">
+      </label>
+      <label class="setting-row" for="video-show-details">
+        <span>
+          <strong>默认显示详细数据</strong>
+          <small>打开视频分析时展开完整字段</small>
+        </span>
+        <input id="video-show-details" type="checkbox">
+      </label>
+      <div class="actions">
+        <button id="clear-video-cache" class="secondary" type="button">清除视频缓存</button>
+      </div>
+      <div id="video-cache-status" class="inline-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>Instagram 官方 API</h2>
+      <p class="section-note">任意未授权红人的 Reels 统计通常无法通过官方 API 获取；当前打开的公开 Reels 页面可使用 DOM 补充。</p>
+      <div class="setting-grid">
+        <label class="field-label" for="instagram-app-id"><span>App ID</span><input id="instagram-app-id" type="text" autocomplete="off"></label>
+        <label class="field-label" for="instagram-access-token"><span>Access Token</span><input id="instagram-access-token" type="password" autocomplete="off"></label>
+      </div>
+      <div class="actions">
+        <button id="save-instagram-api" type="button">保存配置</button>
+        <button id="test-instagram-api" class="secondary" type="button">测试连接</button>
+        <button id="clear-instagram-cache" class="secondary" type="button">清除 Instagram 缓存</button>
+      </div>
+      <div id="instagram-api-status" class="inline-status" role="status"></div>
+    </section>
+
+    <section>
+      <h2>导出列配置</h2>
+      <p class="section-note">调整复制和导出表格的字段顺序，并选择需要输出的栏目。</p>
+      <div class="export-column-layout">
+        <div class="export-column-group">
+          <div class="export-column-heading">
+            <div>
+              <h3>红人分析 TSV</h3>
+              <p>用于“复制 TSV”，输出单行且不含表头。</p>
+            </div>
+            <button id="reset-creator-columns" class="secondary" type="button">恢复默认列</button>
+          </div>
+          <div id="creator-export-columns" class="export-column-list"></div>
+        </div>
+        <div class="export-column-group">
+          <div class="export-column-heading">
+            <div>
+              <h3>视频分析表格</h3>
+              <p>同步用于复制结果、TSV 和 CSV 导出。</p>
+            </div>
+            <button id="reset-video-columns" class="secondary" type="button">恢复默认列</button>
+          </div>
+          <div id="video-export-columns" class="export-column-list"></div>
+        </div>
+      </div>
+      <div id="export-columns-status" class="inline-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>TikTok 官方 API</h2>
+      <p class="section-note">oEmbed 可查询公开标题、作者和缩略图；播放与互动统计需要创作者授权的 Display API Token。</p>
+      <div class="setting-grid">
+        <label class="field-label" for="tiktok-client-key"><span>Client Key</span><input id="tiktok-client-key" type="text" autocomplete="off"></label>
+        <label class="field-label" for="tiktok-client-secret"><span>Client Secret / 安全代理配置</span><input id="tiktok-client-secret" type="password" autocomplete="off"></label>
+        <label class="field-label" for="tiktok-access-token"><span>Access Token</span><input id="tiktok-access-token" type="password" autocomplete="off"></label>
+      </div>
+      <div class="actions">
+        <button id="save-tiktok-api" type="button">保存配置</button>
+        <button id="test-tiktok-api" class="secondary" type="button">测试连接</button>
+        <button id="clear-tiktok-cache" class="secondary" type="button">清除 TikTok 缓存</button>
+      </div>
+      <div id="tiktok-api-status" class="inline-status" role="status"></div>
+    </section>
+
+    <section>
+      <h2>高级</h2>
+      <label class="setting-row" for="debug-enabled">
+        <span><strong>调试日志</strong></span>
+        <input id="debug-enabled" type="checkbox">
+      </label>
+      <label class="setting-row" for="verbose-logs">
+        <span><strong>详细抓取日志</strong></span>
+        <input id="verbose-logs" type="checkbox">
+      </label>
+    </section>
+
+    <div class="footer-actions">
+      <button id="reset-settings" class="danger" type="button">恢复默认设置</button>
+    </div>
+  </main>
+
+  <script src="../src/core/namespace.js"></script>
+  <script src="../src/utils/export-columns.js"></script>
+  <script src="../src/utils/theme.js"></script>
+  <script src="../src/services/storage.js"></script>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

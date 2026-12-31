@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "name": "红人数据抓取",
+  "short_name": "红人抓取",
+  "version": "2.7.3",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArlRwOPx8Q4koN97Xc5jEIj/eyhY+KPUp/r4pINrsnvQ+8KQZ8a+zST4smrI3WX8k3atGKxsC5Lj9xOhNdlKG1yab6PD/gLgtHcVm4g+Qz5ukj+7/aShQF4aznqK1zFtS/xy1w9vcaeedCl0j+wpj1ctrAu0dz4Guybh8elMEgF1H0C7mLPYL2QeSKPXz4JeEb1/OdWSFc8Z5NvF80mY0Yxv3aN2fissg2BNx+8ufKXcGTgE7s6phf/mHUTptqWOceVMTJezSUN9z2pHnF5rMAjrTtm/OpKuLDXHTUgG7yqMlsQvI5AI++ikoTX45iTg2wsZWJ9nWfZ4dvvIXfo5hawIDAQAB",
+  "description": "使用 YouTube API 与页面公开数据抓取红人指标，并兼容 Instagram、TikTok 和 Facebook。",
+  "permissions": ["clipboardWrite", "storage", "tabs", "scripting"],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://graph.facebook.com/*",
+    "https://open.tiktokapis.com/*",
+    "https://*.youtube.com/*",
+    "https://youtube.com/*",
+    "https://*.instagram.com/*",
+    "https://instagram.com/*",
+    "https://*.tiktok.com/*",
+    "https://tiktok.com/*",
+    "https://*.facebook.com/*",
+    "https://facebook.com/*",
+    "https://*.fb.com/*",
+    "https://fb.com/*"
+  ],
+  "action": {
+    "default_title": "打开红人数据抓取设置"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "config/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://*.instagram.com/*",
+        "https://www.instagram.com/*",
+        "https://instagram.com/*",
+        "https://*.tiktok.com/*",
+        "https://www.tiktok.com/*",
+        "https://tiktok.com/*",
+        "https://*.facebook.com/*",
+        "https://www.facebook.com/*",
+        "https://facebook.com/*",
+        "https://*.fb.com/*",
+        "https://www.fb.com/*",
+        "https://fb.com/*"
+      ],
+      "js": [
+        "src/core/namespace.js",
+        "src/utils/parser.js",
+        "src/utils/rating.js",
+        "src/utils/export-columns.js",
+        "src/utils/tsv.js",
+        "src/utils/youtube-video-url.js",
+        "src/utils/platform-video-url.js",
+        "src/utils/video-metrics.js",
+        "src/utils/video-export.js",
+        "src/utils/theme.js",
+        "src/services/storage.js",
+        "src/services/logger.js",
+        "src/services/capture-guard.js",
+        "src/services/youtube-dom-sampler.js",
+        "src/services/youtube-page-evidence.js",
+        "src/services/youtube-client.js",
+        "src/services/youtube-analyzer.js",
+        "src/services/video-query-client.js",
+        "src/services/platform-dom-video.js",
+        "src/services/multi-platform-query.js",
+        "src/services/instagram-resolver.js",
+        "src/services/instagram-evidence.js",
+        "src/utils/fullscreen.js",
+        "src/components/floating-ball.js",
+        "src/components/dashboard.js",
+        "src/components/video-batch-analyzer.js",
+        "src/components/settings-link.js",
+        "content.js"
+      ],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.instagram.com/*",
+        "https://instagram.com/*"
+      ],
+      "js": [
+        "src/page/instagram-public-data-bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://127.0.0.1/*", "http://localhost/*"],
+      "js": ["src/services/crm-discovery-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
